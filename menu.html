@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #fff8f0;
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      padding: 10px 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background-color: #fff;
+    }
+
+    .dish-info {
+      font-size: 1.2rem;
+    }
+
+    .dish-name {
+      font-weight: bold;
+      margin-right: 10px;
+    }
+
+    .price {
+      color: #817d7d;
+    }
+
+    form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .heading {
+      text-align: center;
+      font-size: 36px;
+      color: chocolate;
+    }
+
+    .btn {
+      text-align: center;
+      background-color: #ff6600;
+      color: white;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background-color: #e65c00;
+    }
+
+    
+    .center {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+  </style>
+</head>
+<body>
+  <h1 class="heading">RestroTech Restaurant</h1>
+  {% for item in menus %}
+  <div class="menu-item">
+    <div class="dish-info">
+      <span class="dish-name">{{ item.name }}</span>
+      <span class="price">&#8377;{{ item.price }}</span>
+    </div>
+
+  
+    <div class="buttons">
+      <a href="{{ url_for('add_to_order', item_name=item.name) }}">
+        <button type="button" class="add-btn">Add</button>
+      </a>
+
+    
+    </div>
+  </div>
+  {% endfor %}
+ <div class="center">
+    <a href="{{ url_for('show_orders') }}">
+        <button class="btn">Your Order</button>
+    </a>
+</div>
+
+</body>
+
+</html>

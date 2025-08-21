@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0px;
+            padding: 20px;
+            background-color: #1a1a1a;
+            color: #ffff;
+        }
+
+        .nav-container {
+            margin-bottom: px;
+            margin-top: -15px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        .nav1 {
+            background-color: #060404;
+            padding: 10px;
+        }
+
+        .nav1 ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .navl li {
+            display: inline;
+        }
+
+        .nav1 a {
+            text-decoration: none;
+            color: #ff6600;
+            background-color: rgb(13, 13, 12);
+            padding: 5px 15px;
+            border-radius: 5px;
+            position: relative;
+        }
+
+        .nav1 .login-btn {
+            background-color: #ff6600;
+            color: #fff;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+
+        }
+
+        .nav1 a::after {
+            content: "";
+            position: absolute;
+            height: 1px;
+            width: 100%;
+            bottom: 0;
+            left: 0;
+            background-color: rgb(46, 31, 215);
+            transform: scaleX(0);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .nav1 a:hover::after {
+            transform: scaleX(1);
+        }
+
+        .logo {
+            height: 50px;
+            width: auto;
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .hero img {
+            width: 300px;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .hero-text {
+            color: #fff;
+        }
+
+        .btn {
+            background-color: #ff6600;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: #e65c00;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nav-container">
+        <nav class="nav1">
+            <ul>
+                <li>
+                    <a href="{{ url_for('static', filename='images/logo.jpg') }}">
+                        <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Logo" class="logo">
+                    </a>
+
+                </li>
+                <li><a href="/">Home</a></li>
+                <li><a href="{{url_for('menu')}}">Menu</a></li>
+                <li><a href="{{url_for('about_us')}}">About us</a></li>
+                <li>
+                    <a href="{{url_for('admin_login')}}" class="login-btn">Admin Login</a>
+                </li>
+
+            </ul>
+        </nav>
+    </div>
+    <div class="hero">
+        <a href="{{url_for('static',filename='images/food_image.jpg')}}">
+            <img src="{{url_for('static',filename='images/food_image.jpg')}}" alt="food_image" class="food_image">
+        </a>
+        <!-- <img src="food_image.jpg" alt=""> -->
+        <div class="hero-text">
+            <strong>
+                <h1>Welcome to Our Restaurant</h1>
+            </strong>
+            <p>Where Every Bite Takes You on a Journey Across India.</p>
+            <a href="{{url_for('menu')}}">
+                <button class="btn">View Menu</button>
+            </a>
+        </div>
+    </div>
+</body>
+
+</html>
